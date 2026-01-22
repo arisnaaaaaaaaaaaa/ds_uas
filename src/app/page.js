@@ -1,65 +1,187 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import styled from "styled-components";
+import { HeaderBase, Nav, ButtonOutline, CardDefault, FooterDetailed } from "ds_uts";
+
+// ======================
+// Gambar lokal
+// ======================
+const heroImage = "/images/batik-hero.jpeg";
+const produkImages = [
+  "/images/batik-gajah-oling.jpg",
+  "/images/batik-kopi-pecah.jpeg",
+  "/images/batik-sekar-jagad.jpeg",
+];
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <AppWrapper>
+      {/* Header */}
+      <HeaderBase variant="withNav">
+        <div>UMKM Batik Banyuwangi</div>
+        <Nav>
+          <a href="#home">Home</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#produk">Produk</a>
+          <a href="#kontak">Kontak</a>
+        </Nav>
+      </HeaderBase>
+
+      {/* Hero Section */}
+      <Hero id="home">
+        <HeroContent>
+          <h1>Batik Gajah Oling Banyuwangi</h1>
+          <p>
+            Batik khas Banyuwangi dengan motif tradisional yang mencerminkan nilai budaya
+            dan kearifan lokal.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+          <ButtonOutline>Pesan Sekarang</ButtonOutline>
+        </HeroContent>
+        <HeroImage src={heroImage} alt="Batik Banyuwangi" />
+      </Hero>
+
+      {/* Tentang UMKM */}
+      <Section id="tentang">
+        <h2>Tentang UMKM</h2>
+        <p>
+          Batik Banyuwangi bukan sekadar kain, melainkan medium untuk merayakan warisan budaya, mengekspresikan kreativitas masyarakat lokal, dan menghadirkan motif-motif yang harmonis antara tradisi dan estetika modern, cocok untuk dikenakan dalam berbagai kesempatan.
+        </p>
+      </Section>
+
+      {/* Produk Unggulan */}
+      <Section id="produk">
+        <h2>Produk Unggulan</h2>
+        <CardWrapper>
+          {produkImages.map((img, index) => (
+            <CardDefault
+              key={index}
+              title={
+                index === 0
+                  ? "Batik Gajah Oling"
+                  : index === 1
+                  ? "Batik Kopi Pecah"
+                  : "Batik Sekar Jagad"
+              }
+              text={
+                index === 0
+                  ? "Motif ikonik Banyuwangi yang sarat filosofi kehidupan."
+                  : index === 1
+                  ? "Terinspirasi dari budaya kopi masyarakat Osing."
+                  : "Perpaduan motif modern dan tradisional."
+              }
+              image={img}
+              buttonText="Pesan Sekarang"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          ))}
+        </CardWrapper>
+      </Section>
+
+      {/* Call to Action */}
+      <CTA id="kontak">
+        <h2>Dukung UMKM Lokal Banyuwangi</h2>
+        <p>Pesan batik khas Banyuwangi sekarang juga dan dukung pelestarian budaya lokal.</p>
+        <ButtonOutline>Hubungi Kami</ButtonOutline>
+      </CTA>
+
+      {/* Footer */}
+      <FooterDetailed />
+    </AppWrapper>
   );
 }
+
+// ======================
+// Styled Components
+// ======================
+
+const AppWrapper = styled.div`
+  font-family: 'Inter', sans-serif;
+  background: #fdf6e3;
+  color: #111;
+`;
+
+const Hero = styled.section`
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  gap: 40px;
+
+  @media(min-width: 768px) {
+    flex-direction: row;
+    padding: 120px 60px;
+  }
+`;
+
+const HeroContent = styled.div`
+  max-width: 600px;
+  text-align: center;
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #8b4513;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+`;
+
+const HeroImage = styled.img`
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+`;
+
+const Section = styled.section`
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: auto;
+
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #8b4513;
+  }
+
+  p {
+    font-size: 1.1rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+`;
+
+const CardWrapper = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+`;
+
+const CTA = styled.section`
+  padding: 80px 20px;
+  background: #393E46;
+  color: #fff;
+  text-align: center;
+  border-radius: 16px;
+  margin: 60px 20px 0 20px;
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 1.15rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+`;
